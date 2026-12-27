@@ -1,0 +1,83 @@
+# Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+
+<http://looperlative.com/plugins/chorus>
+    a lv2:Plugin, lv2:ChorusPlugin ;
+    lv2:project [
+        a doap:Project ;
+        doap:name "Looperlative Chorus LV2 Plugin" ;
+        doap:maintainer [
+            a foaf:Organization ;
+            foaf:name "Looperlative Audio Products" ;
+            foaf:homepage <http://looperlative.com/> ;
+        ] ;
+    ] ;
+
+    doap:name "Looperlative Chorus" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    rdfs:comment "Mono-in, stereo-out analogue-voiced chorus. Left and right read one modulated delay line in counter-phase, so the two outputs are never identical - summing them to mono partially cancels the effect." ;
+
+    # No allocation, locking or I/O in run().
+    lv2:optionalFeature lv2:hardRTCapable ;
+
+    mod:brand "Looperlative" ;
+    mod:label "Chorus" ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 0 ;
+        lv2:symbol "rate" ;
+        lv2:name "Rate" ;
+        lv2:default 1.0 ;
+        lv2:minimum 0.1 ;
+        lv2:maximum 9.0 ;
+        units:unit units:hz ;
+        # Logarithmic: without it almost the whole sweep sits in the last
+        # quarter of the knob.
+        lv2:portProperty pprops:logarithmic ;
+        rdfs:comment "Speed of the modulation LFO." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 1 ;
+        lv2:symbol "depth" ;
+        lv2:name "Depth" ;
+        lv2:default 70.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "How far the delay time is swept, up to +/- 2.5 ms around a 4.5 ms base delay." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 2 ;
+        lv2:symbol "mix" ;
+        lv2:name "Mix" ;
+        lv2:default 50.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "Dry/wet balance. At 0 the output is dry on both sides and there is no stereo width." ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 3 ;
+        lv2:symbol "input" ;
+        lv2:name "Input" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 4 ;
+        lv2:symbol "output_left" ;
+        lv2:name "Output Left" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 5 ;
+        lv2:symbol "output_right" ;
+        lv2:name "Output Right" ;
+    ] .
