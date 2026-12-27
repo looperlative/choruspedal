@@ -24,6 +24,8 @@
 
     doap:name "Looperlative Chorus" ;
     doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 0 ;
     rdfs:comment "Mono-in, stereo-out analogue-voiced chorus. Left and right read one modulated delay line in counter-phase, so the two outputs are never identical - summing them to mono partially cancels the effect." ;
 
     # No allocation, locking or I/O in run().
